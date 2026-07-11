@@ -1,0 +1,143 @@
+<div class="form-container">
+  <div class="card">
+    <div class="card-header">
+      <div class="logo-container">
+        <svg class="angular-logo" viewBox="0 0 250 250" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="125,30 125,30 20,84.6 46.9,210.1 125,230 125,230 203,210.1 230,84.6"/>
+          <polygon points="125,30 125,52.2 125,52.1 125,153.4 125,153.4 198.8,111.6 125,30"/>
+          <polygon points="125,100 89.7,131.6 125,200.3 125,100"/>
+        </svg>
+      </div>
+      <h2>Certificate Generator</h2>
+      <p class="subtitle">Gere certificados profissionais em PDF de forma rápida e segura</p>
+    </div>
+
+    <form [formGroup]="certificateForm" (ngSubmit)="generateCertificate()" class="form">
+      <div class="form-group">
+        <label for="studentName">
+          <span class="label-icon">👤</span> Nome do Aluno
+        </label>
+        <input 
+          id="studentName" 
+          type="text" 
+          formControlName="studentName" 
+          placeholder="Digite o nome completo do aluno"
+          class="input">
+        <div class="error"
+          *ngIf="certificateForm.get('studentName')?.invalid && certificateForm.get('studentName')?.touched">
+          ⚠️ Nome do aluno é obrigatório
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="courseName">
+          <span class="label-icon">📚</span> Nome do Curso
+        </label>
+        <input 
+          id="courseName" 
+          type="text" 
+          formControlName="courseName" 
+          placeholder="Digite o nome completo do curso"
+          class="input">
+        <div class="error"
+          *ngIf="certificateForm.get('courseName')?.invalid && certificateForm.get('courseName')?.touched">
+          ⚠️ Nome do curso é obrigatório
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="workload">
+            <span class="label-icon">⏱️</span> Carga Horária
+          </label>
+          <div class="input-suffix">
+            <input 
+              id="workload" 
+              type="number" 
+              formControlName="workload" 
+              placeholder="0"
+              class="input">
+            <span class="suffix">horas</span>
+          </div>
+          <div class="error"
+            *ngIf="certificateForm.get('workload')?.invalid && certificateForm.get('workload')?.touched">
+            ⚠️ Obrigatório (mín: 1 hora)
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="issueDate">
+            <span class="label-icon">📅</span> Data de Emissão
+          </label>
+          <input 
+            id="issueDate" 
+            type="date" 
+            formControlName="issueDate"
+            class="input">
+          <div class="error"
+            *ngIf="certificateForm.get('issueDate')?.invalid && certificateForm.get('issueDate')?.touched">
+            ⚠️ Data é obrigatória
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="instructorName">
+          <span class="label-icon">👨‍🏫</span> Nome do Instrutor
+        </label>
+        <input 
+          id="instructorName" 
+          type="text" 
+          formControlName="instructorName" 
+          placeholder="Digite o nome completo do instrutor"
+          class="input">
+        <div class="error"
+          *ngIf="certificateForm.get('instructorName')?.invalid && certificateForm.get('instructorName')?.touched">
+          ⚠️ Nome do instrutor é obrigatório
+        </div>
+      </div>
+
+      <button type="submit" class="submit-btn" [disabled]="isGenerating">
+        <span class="btn-icon">{{ isGenerating ? '⏳' : '✓' }}</span>
+        {{ isGenerating ? 'Gerando certificado...' : 'Gerar Certificado' }}
+      </button>
+    </form>
+
+    <div class="card-footer">
+      <p>✓ Design Profissional • ✓ Seguro • ✓ Instantâneo</p>
+    </div>
+  </div>
+</div>
+
+<!-- Renderização invisível do certificado -->
+<div class="certificate-wrapper" *ngIf="showCertificate">
+  <div id="certificate-template" class="certificate-template">
+    <div class="cert-border">
+      <div class="watermark">CERTIFICADO</div>
+      
+      <div class="cert-header">
+        <h1>CERTIFICADO</h1>
+      </div>
+
+      <div class="cert-body">
+        <p>Certificamos que</p>
+        <div class="student-name">{{ certificateForm.get('studentName')?.value }}</div>
+        <p>concluiu com êxito o curso</p>
+        <div class="course-name">{{ certificateForm.get('courseName')?.value }}</div>
+        <p>com carga horária de <strong>{{ certificateForm.get('workload')?.value }} horas</strong></p>
+      </div>
+
+      <div class="cert-footer">
+        <div class="date">
+          <p>Emitido em:</p>
+          <strong>{{ certificateForm.get('issueDate')?.value }}</strong>
+        </div>
+        <div class="signature">
+          <div class="line"></div>
+          <p class="instructor-sig">{{ certificateForm.get('instructorName')?.value }}</p>
+          <div class="role">Instrutor(a)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

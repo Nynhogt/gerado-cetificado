@@ -1,0 +1,63 @@
+<div class="page-container">
+  <div class="header-section">
+    <h2>Meus Modelos Gerados</h2>
+    <p>Aqui fica o histórico de todos os certificados que você já gerou.</p>
+  </div>
+
+  <div class="empty-state" *ngIf="certificates.length === 0">
+    <div class="glass-card">
+      <h3>Nenhum certificado encontrado</h3>
+      <p>Você ainda não gerou nenhum certificado. Vá até a página de gerador para começar!</p>
+    </div>
+  </div>
+
+  <div class="grid-container" *ngIf="certificates.length > 0">
+    <div class="glass-card cert-card" *ngFor="let cert of certificates">
+      <div class="card-header">
+        <h3>{{ cert.studentName }}</h3>
+        <span class="date-badge">{{ cert.generatedAt | date:'dd/MM/yyyy' }}</span>
+      </div>
+      <div class="card-body">
+        <p><strong>Curso:</strong> {{ cert.courseName }}</p>
+        <p><strong>Carga:</strong> {{ cert.workload }}h</p>
+        <p><strong>Instrutor:</strong> {{ cert.instructorName }}</p>
+      </div>
+      <div class="card-actions">
+        <button class="btn-download" (click)="downloadCertificate(cert)" [disabled]="isGenerating">Baixar PDF</button>
+        <button class="btn-delete" (click)="deleteCertificate(cert.id)">Remover</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Área Invisível do Certificado (para download via histórico) -->
+<div class="certificate-wrapper" *ngIf="selectedCert">
+  <div id="certificate-template-historic" class="certificate-template">
+    <div class="cert-border">
+      <div class="cert-header">
+        <img src="https://angular.io/assets/images/logos/angular/angular.svg" alt="Angular Logo" width="60">
+        <h1>Certificado de Conclusão</h1>
+      </div>
+      
+      <div class="cert-body">
+        <p>Certificamos que</p>
+        <h2 class="student-name">{{ selectedCert.studentName }}</h2>
+        <p>concluiu com êxito o curso de</p>
+        <h3 class="course-name">{{ selectedCert.courseName }}</h3>
+        <p>com carga horária de <strong>{{ selectedCert.workload }} horas</strong>.</p>
+      </div>
+
+      <div class="cert-footer">
+        <div class="signature">
+          <div class="line"></div>
+          <p>{{ selectedCert.instructorName }}</p>
+          <p class="role">Instrutor(a)</p>
+        </div>
+        <div class="date">
+          <p>Data de Emissão:</p>
+          <p><strong>{{ selectedCert.issueDate | date:'dd/MM/yyyy' }}</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
